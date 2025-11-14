@@ -1,151 +1,187 @@
-# 🤖 CloudCraft Agent: Your Conversational AWS DevOps Assistant
+🌤️ SkyDeploy Companion
 
-**Elevator Pitch:** An autonomous DevOps assistant that builds and deploys serverless applications and static websites on AWS from simple, conversational prompts. 🚀
+A conversational assistant that creates and manages AWS resources using simple natural language commands.
 
----
+🚀 Overview
 
-## 📖 About The Project
+SkyDeploy Companion is a lightweight conversational DevOps assistant that lets users interact with AWS using plain-language commands. Instead of navigating the AWS console, users can simply type instructions like “create bucket my-site-demo” or “list buckets”, and the system performs the actions automatically.
 
-CloudCraft Agent leverages the power of Amazon Bedrock Agents to understand natural language commands and automate cloud infrastructure tasks. Instead of complex manual configurations in the AWS console or writing intricate Infrastructure as Code templates, you can simply chat with the agent to deploy resources like S3 static websites or basic Lambda functions.
+SkyDeploy Companion is built without heavy AI models.
+Instead, it uses a rule-based command interpreter (regex + intent matching) to understand user messages and execute AWS operations through Boto3.
 
-This project was built for the **AWS AI Agent Global Hackathon**, demonstrating how generative AI can simplify complex cloud operations.
+It is built for beginners, hackathons, and students who want to simplify cloud automation.
+
+📖 Project Story
+⭐ Inspiration
+
+Many new AWS learners find the cloud console overwhelming for simple tasks like creating a bucket or deploying a small Lambda function. I wanted to build a tool that feels like chatting with a helper—without needing complex cloud knowledge or expensive AI models. This sparked the idea behind SkyDeploy Companion.
+
+💡 What it does
+
+SkyDeploy Companion lets users:
+
+Create S3 buckets through chat
+
+List existing AWS buckets
+
+Configure a bucket for static website hosting
+
+Deploy basic Lambda functions (optional)
+
+View results in a clean chat-style interface
+
+All with natural-language commands such as:
+
+create bucket demo-portfolio-123
+
+list all buckets
+
+prepare bucket demo-portfolio-123 for hosting
+
+🛠️ How we built it
+
+The backend is built using Python, Flask, and Boto3.
+A rule-based interpreter processes user messages using regular expressions, identifies the intent, and maps it to AWS actions like:
+
+create_s3_bucket()
+
+list_s3_buckets()
+
+prepare_s3_website()
+
+The frontend is a simple HTML/CSS/JS chat interface that sends messages to the backend through a REST API and displays the response immediately.
+
+This architecture keeps the project:
+
+Lightweight
+
+Affordable
+
+Easy to clone and extend
+
+Beginner-friendly
+
+⚠️ Challenges we ran into
+
+Some major challenges included:
+
+Designing regex patterns that understood flexible user commands
+
+Managing AWS S3 permissions for public website hosting
+
+Handling edge cases like bucket name conflicts
+
+Ensuring predictable behavior without using AI agents
+
+🏆 Accomplishments we’re proud of
+
+Built a working conversational cloud assistant without any AI models
+
+Successfully automated S3 website hosting through chat
+
+Created a clean, extensible project structure for future improvements
+
+Made cloud deployment easier for beginners and students
+
+📚 What we learned
+
+Through this project, we learned:
+
+How to build simple natural-language interpreters
+
+Deep understanding of AWS S3, IAM, and Lambda
+
+How to trigger AWS operations through Python Boto3
+
+How to design chat-style user interfaces
+
+Importance of error handling in cloud tasks
+
+🔮 What’s next for SkyDeploy Companion
+
+Future improvements include:
+
+Support for DynamoDB, CloudWatch, and EC2
+
+Adding a basic dashboard to visualize deployed resources
+
+Optional LLM integration for advanced intent detection
+
+Deploying both backend and frontend for live testing
+
+User authentication for multi-user access
+
+🧰 Built With
+
+Python
+
+Flask
+
+JavaScript
+
+HTML
+
+CSS
+
+AWS S3
+
+AWS Lambda
+
+AWS IAM
+
+Boto3 (AWS Python SDK)
+
+🛠️ Installation & Setup
+1️⃣ Clone the repository
+git clone https://github.com/vdjoshii/skydeploy-companion.git
+cd skydeploy-companion
+
+2️⃣ Set up a virtual environment (recommended)
+python -m venv venv
+.\venv\Scripts\activate     # Windows
+source venv/bin/activate   # Mac/Linux
+
+3️⃣ Install backend dependencies
+pip install -r backend/requirements.txt
+
+4️⃣ Configure AWS CLI
+aws configure
 
 
+Enter your:
 
----
+AWS Access Key ID
 
-## ✨ Features
+AWS Secret Access Key
 
-* **Conversational Deployment:** Use natural language to deploy AWS resources.
-* **Automated Infrastructure Setup:** A Python script (`setup.py`) provisions the necessary IAM roles, Lambda function, and Bedrock Agent.
-* **S3 Static Website Deployment:** Creates, configures (including public access), and prepares S3 buckets for static website hosting.
-* **File Upload Integration:** After bucket creation, the frontend allows direct upload of website files via the local backend.
-* **Basic Lambda Creation:** Capable of creating simple "Hello World" Lambda functions (requires providing an execution role ARN).
-* **Serverless Architecture:** Built primarily using Amazon Bedrock Agents and AWS Lambda for scalability and cost-efficiency.
+AWS Region (e.g., us-east-1)
 
----
+5️⃣ Run the backend server
+python backend/app.py
 
-## 🛠️ Tech Stack
+6️⃣ Run the frontend
 
-* **Cloud Platform:** AWS
-* **Core AI Service:** Amazon Bedrock (Agents for Bedrock, Anthropic Claude 3 Sonnet)
-* **Compute:** AWS Lambda
-* **Identity & Access Management:** AWS IAM
-* **Backend:** Python, Flask, Boto3
-* **Frontend:** HTML, CSS, JavaScript
+Option A: Open frontend/index.html directly
+Option B: Serve via Python:
 
----
-
-## ✅ Prerequisites
-
-1.  **AWS Account:** You need an active AWS account.
-2.  **IAM User with Admin Privileges:** Create an IAM user in your AWS account and attach the `AdministratorAccess` managed policy. This is required to run the `setup.py` script which creates other roles and resources.
-3.  **AWS CLI Configured:** Install the [AWS CLI](https://aws.amazon.com/cli/) and configure it with the credentials for the admin IAM user created above. Run `aws configure` in your terminal and provide the Access Key ID, Secret Access Key, and default region (e.g., `us-east-1`). Verify with `aws sts get-caller-identity`.
-4.  **Python 3.8+:** Ensure you have Python installed.
-5.  **Git:** Required for cloning the repository.
-
----
-
-## 🚀 Setup and Running Instructions
-
-Follow these steps precisely to set up and run the CloudCraft Agent:
-
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/BlackIIIWhite/aws-deployer-agent.git](https://github.com/BlackIIIWhite/aws-deployer-agent.git)
-    cd aws-deployer-agent
-    ```
-
-2.  **Set Up Python Environment & Dependencies:**
-    ```bash
-    # Create a virtual environment (optional but recommended)
-    python -m venv my_env
-
-    # Activate it
-    # Windows:
-    .\my_env\Scripts\activate
-    # macOS/Linux:
-    source my_env/bin/activate
-
-    # Install required packages
-    pip install -r backend/requirements.txt
-    ```
-
-3.  **Request Anthropic Model Access (CRITICAL ONE-TIME STEP):**
-    * Navigate to the **Amazon Bedrock** console in your AWS account.
-    * Go to **Model catalog** (under "Discover").
-    * Find and click on **Claude 3 Sonnet**.
-    * Click **"Request model access"** or **"Submit use case details"**.
-    * Fill out the form (you can use your name for the company, GitHub URL for the website, and describe the project as "Building a DevOps agent for the AWS Hackathon").
-    * **Wait for confirmation** that access is granted (usually quick).
-
-4.  **Run the Infrastructure Setup Script:**
-    This script creates the IAM roles, Lambda function, and Bedrock Agent. Ensure your AWS CLI is configured with admin credentials before running.
-    ```bash
-    python setup.py
-    ```
-    *Wait for the script to complete.* It will print the `AGENT_ID` and `AGENT_ALIAS_ID` at the end. Copy these values.
-
-## ⚠️ Troubleshooting: Fixing Lambda Invoke Permissions 
-You might encounter an Access denied while invoking Lambda function... error if the automated permission setup in setup.py didn't fully propagate or failed silently. If this happens, you need to manually add a resource-based policy to your Lambda function:
-## 1.  Find your Agent ARN:
-* Go to the Amazon Bedrock console -> Agents.
-* Click on your agent (CloudCraftAgent-Automated).
-* On the Agent overview page, copy the Agent ARN (it looks like arn:aws:bedrock:<region>:<account_id>:agent/<agent_id>).
-* Go to your Lambda Function:
-* Navigate to the AWS Lambda console -> Functions.
-* Click on CloudCraftActionGroup-Automated.
-
-## 2.  Add Permission:
-* Click the Configuration tab, then select Permissions on the left.
-* Scroll down to the Resource-based policy section and click Add permissions.
-* Select AWS Service as the trigger type.
-
-## 3.  Configure the statement:
-* Service principal: Choose Bedrock from the dropdown (bedrock.amazonaws.com).
-* Statement ID: Enter a unique name, like AllowBedrockAgentInvoke-Manual.
-* Source ARN: Paste the Agent ARN you copied in step 1.
-* Action: Select lambda:InvokeFunction.
-* Click Save.
-## Prepare Agent: Go back to your agent in the Bedrock console, click "Test," then click "Prepare" one last time.
+python -m http.server 8000
 
 
-5.  **Configure the Backend:**
-    * Open the `backend/app.py` file in a text editor.
-    * Paste the `AGENT_ID` and `AGENT_ALIAS_ID` you copied into the placeholder variables at the top of the file.
-    * Save the file.
+Open:
 
-6.  **Run the Backend Server:**
-    Make sure you are in the project's root directory (`aws-deployer-agent`).
-    ```bash
-    python -m backend.app
-    ```
-    Leave this terminal running. It's your active backend.
+http://localhost:8000/frontend/index.html
 
-7.  **Launch the Frontend:**
-    * Using your computer's file explorer, navigate to the `frontend` folder.
-    * Double-click the `index.html` file to open it in your web browser (Chrome recommended).
+💬 Example Commands
+Create bucket
+create bucket my-demo-site
 
----
+List buckets
+list all buckets
 
-## ▶️ Usage Example
+Prepare for static hosting
+prepare bucket my-demo-site for hosting
 
-1.  The CloudCraft Agent chat interface will appear.
-2.  In the text box, enter a prompt like:
-    `Deploy a new static website named my-hackathon-blog.`
-3.  Click "Send Message".
-4.  The agent will process the request and respond in the "Conversation Log". If it successfully creates the S3 bucket, it will list the steps performed.
-5.  If bucket creation is successful, an **"Upload Website Files"** section will appear below the chat log, showing the target bucket name.
-6.  Click "Choose Files", select your website files (e.g., `index.html`, `style.css`), and click the "Upload Files" button.
-7.  The status message will indicate if the upload was successful.
-8.  You can then find the public URL for your website in the AWS S3 console (Bucket -> Properties -> Static website hosting endpoint).
+🔗 Try It Out
+📂 GitHub Repository
 
----
-
-## ⚠️ Important Notes & Troubleshooting
-
-* **Permissions:** The `setup.py` script requires administrator privileges on your AWS account to create resources. The Flask backend (`app.py`) runs with the credentials you configured via `aws configure`, which needs `bedrock:InvokeAgent` permission for the specific agent alias.
-* **Lambda Permissions Error:** If you encounter an `Access denied while invoking Lambda function...` error after the agent creates the bucket, it means the automatic permission setup in `setup.py` might have failed. You may need to manually add a resource-based policy to the `CloudCraftActionGroup-Automated` Lambda function, allowing the `bedrock.amazonaws.com` principal to `lambda:InvokeFunction`, conditioned on your specific Agent ARN (`AWS:SourceArn`).
-* **Clean Up:** Remember to **delete the AWS resources** created by `setup.py` (Bedrock Agent, Lambda function, IAM roles, S3 bucket) from the AWS Console when you are finished to avoid potential costs.
-
----
+https://github.com/vdjoshii/skydeploy-companion.git

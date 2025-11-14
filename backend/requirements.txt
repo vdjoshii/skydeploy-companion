@@ -1,7 +1,5 @@
-langchain
-langchain-google-genai  # Changed from langchain-openai
+Flask
+Flask-Cors
 boto3
-flask
-flask-cors
-pyyaml
+botocore
 python-dotenv
